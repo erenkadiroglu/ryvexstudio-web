@@ -30,3 +30,9 @@
 
 /videos/*
   Cache-Control: public, max-age=604800
+
+# Google Play foreground-service declaration video. The Play review team opens it by direct link;
+# nothing on the site links to it and search engines must not index it.
+/play/fileconvert-arka-plan.mp4
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=86400
