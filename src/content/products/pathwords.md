@@ -56,7 +56,7 @@ faq:
   - q: { tr: "PathWords ücretsiz mi?", en: "Is PathWords free?" }
     a: { tr: "Evet. Bulmacalar arasında reklam gösterilir, bulmaca sırasında asla. İsteğe bağlı PathWords PRO aboneliği (aylık veya yıllık) reklamları kaldırır ve her gün ipucu verir.", en: "Yes. Ads appear between puzzles, never during one. The optional PathWords PRO subscription (monthly or yearly) removes ads and gives daily hints." }
   - q: { tr: "Hangi seviyeler var?", en: "Which levels are there?" }
-    a: { tr: "A1, A2, B1, B2, C1 ve C2: altı seviyede 8800'den fazla kelime ve ifade. Kelime seviyeleri CEFR-J ve Octanove listelerinden gelir.", en: "A1, A2, B1, B2, C1 and C2: more than 8,800 words and phrases across six levels. Word levels come from the CEFR-J and Octanove lists." }
+    a: { tr: "A1, A2, B1, B2, C1 ve C2: altı seviyede 8600'den fazla kelime ve ifade. Kelime seviyeleri CEFR-J ve Octanove listelerinden gelir.", en: "A1, A2, B1, B2, C1 and C2: more than 8,600 words and phrases across six levels. Word levels come from the CEFR-J and Octanove lists." }
   - q: { tr: "İlerlememi nasıl sıfırlarım?", en: "How do I reset my progress?" }
     a: { tr: "Oyunda Ayarlar menüsündeki İlerlemeyi Sıfırla seçeneğini kullanın.", en: "Use the Reset progress option in the game's Settings menu." }
 aboutEn: |
