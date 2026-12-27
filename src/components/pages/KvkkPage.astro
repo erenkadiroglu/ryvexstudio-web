@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const updated = new Date("2026-11-15");
+const updated = new Date("2026-12-01");
 const email = site.privacyEmail;
 
 // The newsletter appears in this notice only once it is switched on (src/config/integrations.json).
@@ -20,12 +20,14 @@ const newsletter = Boolean(site.integrations.newsletterUser);
 const adApps = (await getProducts()).filter((p) => p.data.privacy.tracking).map((p) => p.data.name);
 const adNames = (l: Lang) =>
   new Intl.ListFormat(l === "tr" ? "tr-TR" : "en-US", { style: "long", type: "conjunction" }).format(adApps);
+// "FileConvert uygulamasında" / "FileConvert ve PerSayar uygulamalarında"
+const inApps = (n: number) => (n > 1 ? "uygulamalarında" : "uygulamasında");
 const adsTr: LegalSection[] = adApps.length
   ? [
       {
         heading: "Uygulamalarımızda reklam",
         paragraphs: [
-          `${adNames("tr")} uygulamasında, uygulamanın ücretsiz sunulabilmesi için Google AdMob aracılığıyla reklam gösterilir. Bu bölüm reklamlar için işlenen kişisel verileri açıklar; uygulamanın işlediği diğer veriler için ürünün gizlilik politikasına bakınız. Bu amaçla işlenen veriler:`,
+          `${adNames("tr")} ${inApps(adApps.length)}, ${adApps.length > 1 ? "uygulamaların" : "uygulamanın"} ücretsiz sunulabilmesi için Google AdMob aracılığıyla reklam gösterilir. Bu bölüm reklamlar için işlenen kişisel verileri açıklar; uygulamanın işlediği diğer veriler için ürünün gizlilik politikasına bakınız. Bu amaçla işlenen veriler:`,
         ],
         list: [
           "Telefonunuzun reklam kimliği.",
@@ -36,8 +38,8 @@ const adsTr: LegalSection[] = adApps.length
       {
         heading: "Reklam verilerinin amacı ve hukuki sebebi",
         paragraphs: [
-          "Bu veriler reklam göstermek ve reklamların performansını ölçmek, sahte tıklamaları ve kötüye kullanımı önlemek amacıyla işlenir. Belgeleriniz, dosyalarınız ve dosya adlarınız reklam için hiçbir şekilde kullanılmaz ve hiçbir yere gönderilmez.",
-          "Kişiselleştirilmiş reklamlar yalnızca açık rızanıza (KVKK madde 5/1) dayanılarak gösterilir. Rızanızı uygulamada Ayarlar › Gizlilik ve güvenlik › Reklam tercihleri bölümünden istediğiniz an geri alabilirsiniz; bu durumda kişiselleştirilmemiş reklamlar gösterilir ve uygulamanın bütün özellikleri açık kalır.",
+          "Bu veriler reklam göstermek ve reklamların performansını ölçmek, sahte tıklamaları ve kötüye kullanımı önlemek amacıyla işlenir. Uygulamada işlediğiniz içerik (ör. belgeleriniz, dosyalarınız, dosya adlarınız ve ıstaka fotoğraflarınız) reklam için hiçbir şekilde kullanılmaz ve hiçbir yere gönderilmez.",
+          "Kişiselleştirilmiş reklamlar yalnızca açık rızanıza (KVKK madde 5/1) dayanılarak gösterilir; rıza vermediyseniz kişiselleştirilmemiş reklamlar gösterilir. Rızanızı uygulamanın reklam tercihlerinden istediğiniz an geri alabilirsiniz (FileConvert: Ayarlar › Gizlilik ve güvenlik › Reklam tercihleri; PerSayar: Hakkında › Reklam gizlilik seçenekleri); bu durumda da uygulamanın bütün özellikleri açık kalır.",
           "Kişiselleştirilmemiş reklamlar için gereken veriler, uygulamanın ücretsiz sunulması ve kötüye kullanımın önlenmesi yönündeki meşru menfaatimize (KVKK madde 5/2-f) dayanılarak işlenir.",
         ],
       },
@@ -55,7 +57,7 @@ const adsEn: LegalSection[] = adApps.length
       {
         heading: "Ads in our apps",
         paragraphs: [
-          `${adNames("en")} shows ads through Google AdMob so that the app can be offered for free. This section explains the personal data processed for ads; for the other data the app processes, see the product's privacy policy. The data processed for this purpose is:`,
+          `${adNames("en")} ${adApps.length > 1 ? "show" : "shows"} ads through Google AdMob so that ${adApps.length > 1 ? "the apps" : "the app"} can be offered for free. This section explains the personal data processed for ads; for the other data the app processes, see the product's privacy policy. The data processed for this purpose is:`,
         ],
         list: [
           "Your phone's advertising ID.",
@@ -66,8 +68,8 @@ const adsEn: LegalSection[] = adApps.length
       {
         heading: "Purpose and legal basis for ad data",
         paragraphs: [
-          "This data is processed to show ads and measure how they perform, and to prevent fraudulent clicks and abuse. Your documents, files and file names are never used for ads and are never sent anywhere.",
-          "Personalised ads are shown only on the basis of your explicit consent (KVKK Article 5(1)). You can withdraw your consent at any time in the app under Settings › Privacy and security › Ad preferences; non-personalised ads are then shown and every feature of the app stays available.",
+          "This data is processed to show ads and measure how they perform, and to prevent fraudulent clicks and abuse. What you work on in the app (for example your documents, files, file names and rack photos) is never used for ads and is never sent anywhere.",
+          "Personalised ads are shown only on the basis of your explicit consent (KVKK Article 5(1)); without it, non-personalised ads are shown. You can withdraw your consent at any time in the app's ad preferences (FileConvert: Settings › Privacy and security › Ad preferences; PerSayar: About › Ad privacy options); every feature of the app stays available.",
           "The data needed for non-personalised ads is processed on the basis of our legitimate interest in offering the app for free and preventing abuse (KVKK Article 5(2)(f)).",
         ],
       },
@@ -93,7 +95,7 @@ const subsTr: LegalSection[] = subApps.length
       {
         heading: "Uygulamalarımızda abonelik",
         paragraphs: [
-          `${subNames("tr")} uygulamasında reklamları kaldıran bir abonelik satın alabilirsiniz. Abonelik hesapsızdır: uygulama size rastgele bir müşteri kimliği verir, adınızı ya da e-postanızı istemez. Ödemeyi Google Play alır; kart bilgileriniz bize hiç ulaşmaz. Bu amaçla işlenen veriler:`,
+          `${subNames("tr")} ${inApps(subApps.length)} reklamları kaldıran (PerSayar'da ayrıca taramayı sınırsız yapan) bir abonelik satın alabilirsiniz. Abonelik hesapsızdır: uygulama size rastgele bir müşteri kimliği verir, adınızı ya da e-postanızı istemez. Ödemeyi Google Play alır; kart bilgileriniz bize hiç ulaşmaz. Bu amaçla işlenen veriler:`,
         ],
         list: [
           "Rastgele müşteri kimliği.",
@@ -122,7 +124,7 @@ const subsEn: LegalSection[] = subApps.length
       {
         heading: "Subscriptions in our apps",
         paragraphs: [
-          `In ${subNames("en")} you can buy a subscription that removes ads. The subscription needs no account: the app gives you a random customer ID and never asks for your name or email address. Google Play takes the payment; your card details never reach us. The data processed for this purpose is:`,
+          `In ${subNames("en")} you can buy a subscription that removes ads (in PerSayar it also makes scanning unlimited). The subscription needs no account: the app gives you a random customer ID and never asks for your name or email address. Google Play takes the payment; your card details never reach us. The data processed for this purpose is:`,
         ],
         list: [
           "A random customer ID.",
