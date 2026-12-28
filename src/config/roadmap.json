@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-28",
   "items": [
     {
       "product": "fileconvert",
@@ -99,7 +99,7 @@
     },
     {
       "product": "persayar",
-      "status": "next",
+      "status": "done",
       "title": {
         "tr": "Google Play'de yayın",
         "en": "Launch on Google Play"
