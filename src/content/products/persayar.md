@@ -22,14 +22,14 @@ platforms: [android]
 links:
   googlePlay: "https://play.google.com/store/apps/details?id=com.ryvexstudio.persayar"
 version: "1.0.0"
-releaseDate: 2027-01-03
+releaseDate: 2026-12-28
 specs:
   minAndroid: "7.0"
   size: "50 MB"
   languages: [tr]
   offline: true
 supportEmail: "support@ryvexstudio.com"
-privacyUpdated: 2027-01-03
+privacyUpdated: 2026-12-28
 privacy:
   accountRequired: false
   tracking: false
@@ -86,7 +86,7 @@ features:
     shot: 0
 releases:
   - version: "1.0.0"
-    date: 2027-01-03
+    date: 2026-12-28
     notes:
       tr:
         - "İlk sürüm: akıllı tarama, per ve çift hesabı, baraj ayarları."
