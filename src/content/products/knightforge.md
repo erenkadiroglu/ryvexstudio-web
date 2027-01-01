@@ -31,7 +31,7 @@ specs:
   languages: [tr, en]
   offline: true
 supportEmail: "support@ryvexstudio.com"
-privacyUpdated: 2026-12-30
+privacyUpdated: 2027-01-01
 privacy:
   accountRequired: false
   tracking: false
@@ -50,6 +50,9 @@ privacy:
       storage: server
     - data: { tr: "İzin verirseniz tur ayrıntıları: turun süresi, harita, savaşçı, seçilen silahlar, sonuç, altın, ilerleme özeti ve oyunun akıcılığı; ayrıca telefon modeli, Android sürümü, oyun sürümü, dil ve kurulum numarası. Gerçek adınız, e-postanız, konumunuz ve reklam kimliğiniz alınmaz.", en: "If you agree, run details: run length, map, knight, weapons picked, result, gold, a progress summary and how smoothly the game runs; plus phone model, Android version, game version, language and the installation number. Your real name, email, location and advertising ID are not collected." }
       purpose: { tr: "Zorluğu ayarlamak ve hataları bulmak. Profil açmaktan ayrı bir seçenektir ve ilk açılışta açık gelir; aynı ekranda kapatabilirsiniz, Onayla'ya basmadan hiçbir veri gönderilmez. Ayarlar › Gizlilik'ten istediğiniz an kapatabilirsiniz. En çok 180 gün saklanır.", en: "Tuning difficulty and finding problems. This is separate from creating a profile and is switched on when first shown; you can turn it off on the same screen and nothing is sent until you tap Agree. You can also turn it off any time in Settings › Privacy. Kept for at most 180 days." }
+      storage: server
+    - data: { tr: "İzin verirseniz, oyun açıkken süren turunuzun son hâli: harita, savaşçı, kademe, süre, seviye, yenilen düşman ve can", en: "If you agree, the latest state of your current run while the game is open: map, knight, tier, time, level, enemies beaten and health" }
+      purpose: { tr: "Tur sürerken oyun ekibinden gelen mesaj ve küçük sürprizleri size ulaştırmak. Yalnızca son hâli tutulur ve en çok bir gün sonra silinir. Sorulan sorulara verdiğiniz cevaplar, kimin verdiği yazılmadan sayılır. Ayarlar › Canlı mesajlar'dan kapatabilirsiniz.", en: "Delivering messages and small surprises from the game team while you play. Only the latest state is kept and it is deleted after one day at most. Answers to questions are counted without recording who gave them. You can turn this off in Settings › Live messages." }
       storage: server
     - data: { tr: "İzin verirseniz hata kayıtları: hatanın teknik metni ve oyunun o anki yeri", en: "If you agree, error reports: the technical text of the error and where in the game it happened" }
       purpose: { tr: "Hataları düzeltmek. En çok 180 gün saklanır.", en: "Fixing errors. Kept for at most 180 days." }
