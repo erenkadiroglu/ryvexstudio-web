@@ -185,6 +185,13 @@ const productFields: AnyField[] = [
       { name: "tracking", label: "Reklam amaçlı takip var", widget: "boolean", default: false },
       { name: "childDirected", label: "Çocuklara yönelik", widget: "boolean", default: false },
       {
+        name: "purchases",
+        label: "Satın alma ya da abonelik var",
+        widget: "boolean",
+        default: true,
+        hint: "Kapalıysa veri silme bölümünde sipariş ve abonelikten söz edilmez.",
+      },
+      {
         ...pair("childrenNote", "Çocukların gizliliği için özel metin", { widget: "text" }),
         required: false,
         hint: "Boş bırakılırsa standart metin kullanılır.",

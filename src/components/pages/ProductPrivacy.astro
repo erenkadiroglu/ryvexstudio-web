@@ -55,11 +55,14 @@ const copy = {
     deleteTitle: "Verilerinizin silinmesi",
     deleteSteps: [
       `${email} adresine “Veri silme: ${name}” konulu bir e-posta gönderin.`,
-      "Aboneliğiniz varsa, aboneliği bulabilmemiz için Google Play sipariş numarasını (GPA. ile başlar) ekleyin. Bu numara Google Play'in size gönderdiği makbuzda yazar.",
+      ...(privacy.purchases
+        ? [
+            "Aboneliğiniz varsa, aboneliği bulabilmemiz için Google Play sipariş numarasını (GPA. ile başlar) ekleyin. Bu numara Google Play'in size gönderdiği makbuzda yazar.",
+          ]
+        : []),
       "İsteğinizi en geç 30 gün içinde yerine getirir ve size e-postayla bildiririz.",
     ],
-    deleteWhat:
-      "Silinenler: size bağlayabildiğimiz bütün kayıtlar, örneğin abonelik doğrulama hizmetindeki satın alma kaydı. Bu kayıtlar isteğinizden sonra en geç 30 gün içinde silinir.",
+    deleteWhat: `Silinenler: size bağlayabildiğimiz bütün kayıtlar${privacy.purchases ? ", örneğin abonelik doğrulama hizmetindeki satın alma kaydı" : ""}. Bu kayıtlar isteğinizden sonra en geç 30 gün içinde silinir.`,
     deleteKept:
       "Saklananlar: Google Play'in yasal yükümlülükleri gereği tuttuğu sipariş ve ödeme kayıtları, Google'ın kendi politikasındaki süre boyunca saklanır; bunlar bizde değil, Google'dadır.",
     deleteAds:
@@ -113,11 +116,14 @@ const copy = {
     deleteTitle: "Deleting your data",
     deleteSteps: [
       `Email ${email} with the subject “Data deletion: ${name}”.`,
-      "If you have a subscription, include your Google Play order number (it starts with GPA.) so we can find it. It is on the receipt Google Play sent you.",
+      ...(privacy.purchases
+        ? [
+            "If you have a subscription, include your Google Play order number (it starts with GPA.) so we can find it. It is on the receipt Google Play sent you.",
+          ]
+        : []),
       "We complete your request within 30 days at the latest and confirm it by email.",
     ],
-    deleteWhat:
-      "Deleted: every record we can link to you, such as the purchase record at the subscription verification service. These records are deleted within 30 days of your request.",
+    deleteWhat: `Deleted: every record we can link to you${privacy.purchases ? ", such as the purchase record at the subscription verification service" : ""}. These records are deleted within 30 days of your request.`,
     deleteKept:
       "Kept: order and payment records that Google Play must keep by law are retained for the period in Google's own policy; Google holds them, not us.",
     deleteAds:
@@ -221,7 +227,7 @@ const h2 = "mt-14 text-headline-md font-semibold text-primary";
         {copy.deleteSteps.map((step) => <li>{step}</li>)}
       </ol>
       <p class="mt-4">{copy.deleteWhat}</p>
-      <p class="mt-4">{copy.deleteKept}</p>
+      {privacy.purchases && <p class="mt-4">{copy.deleteKept}</p>}
       {privacy.tracking && <p class="mt-4">{copy.deleteAds}</p>}
     </>
   )}

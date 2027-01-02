@@ -68,6 +68,8 @@ const products = defineCollection({
           accountRequired: z.boolean().default(false),
           tracking: z.boolean().default(false),
           childDirected: z.boolean().default(false),
+          /** False hides the subscription and order wording in the data deletion section. */
+          purchases: z.boolean().default(true),
           /** Optional wording for the children's privacy section, replacing the default text. */
           childrenNote: z.object({ tr: z.string(), en: z.string() }).optional(),
           dataCollected: z
@@ -93,6 +95,7 @@ const products = defineCollection({
           accountRequired: false,
           tracking: false,
           childDirected: false,
+          purchases: true,
           dataCollected: [],
           thirdParties: [],
         }),

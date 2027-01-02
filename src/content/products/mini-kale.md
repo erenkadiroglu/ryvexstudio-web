@@ -35,6 +35,7 @@ privacyUpdated: 2027-01-02
 privacy:
   accountRequired: false
   tracking: true
+  purchases: false
   dataCollected:
     - data: { tr: "Oyun ilerlemesi: geçilen diyarlar, taçlar, sandıklar, geliştirmeler, rekorlar", en: "Game progress: realms cleared, crowns, chests, upgrades, records" }
       purpose: { tr: "Kaldığınız yerden devam etmeniz. Telefonunuzda Android yedeklemesi açıksa kayıt kendi Google hesabınızın yedeğine girebilir; bu yedeğe biz erişemeyiz.", en: "Letting you pick up where you left off. If Android backup is on, the save may be included in your own Google account backup, which we cannot access." }
