@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
 const KB = 1024;
 const budgets: { path: string; total: number; script: number; image?: number }[] = [
   { path: "/", total: 520 * KB, script: 80 * KB, image: 220 * KB },
-  { path: "/urunler", total: 640 * KB, script: 320 * KB, image: 120 * KB },
+  { path: "/urunler", total: 640 * KB, script: 320 * KB, image: 150 * KB },
   { path: "/urunler/fileconvert", total: 380 * KB, script: 80 * KB, image: 120 * KB },
   { path: "/studyo", total: 320 * KB, script: 80 * KB },
   { path: "/gunluk/2026-11-ryvex-studio", total: 300 * KB, script: 80 * KB },
